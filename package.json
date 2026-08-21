@@ -1,0 +1,13 @@
+{
+  "name": "conxt-memory-spec-tools",
+  "private": true,
+  "type": "module",
+  "description": "Validation tooling for the Governed Memory Record spec (not a published package).",
+  "scripts": {
+    "test": "node scripts/validate.mjs"
+  },
+  "devDependencies": {
+    "ajv": "^8.17.1",
+    "ajv-formats": "^3.0.1"
+  }
+}

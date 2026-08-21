@@ -1,0 +1,22 @@
+{
+  "id": "b1c9f0a2-7e3d-4a1b-9c22-3f5e8d0a4b21",
+  "type": "coding_rule",
+  "content": {
+    "statement": "Never issue a refund until the charge, identity, and invoice are verified."
+  },
+  "source": "claude",
+  "scope": "team",
+  "status": "approved",
+  "provenance": {
+    "actor": { "kind": "agent", "label": "order-support" },
+    "proposed_at": "2026-01-06T08:41:00Z",
+    "approved_by": { "kind": "human", "label": "Priya G." },
+    "approved_at": "2026-01-06T09:02:00Z"
+  },
+  "confidence": 0.92,
+  "reinforcement_count": 3,
+  "pinned": false,
+  "session_id": "run-0706",
+  "created_at": "2026-01-06T08:41:00Z",
+  "updated_at": "2026-01-06T09:02:00Z"
+}

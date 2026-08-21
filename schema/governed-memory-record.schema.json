@@ -1,0 +1,64 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://conxt.dev/spec/governed-memory-record.schema.json",
+  "title": "Governed Memory Record",
+  "description": "An open format for memory that AI agents can act on — with provenance, scope, and human approval built in.",
+  "type": "object",
+  "additionalProperties": true,
+  "required": ["id", "type", "content", "source", "scope", "status", "provenance", "created_at", "updated_at"],
+  "properties": {
+    "id": { "type": "string", "minLength": 1 },
+    "type": {
+      "type": "string",
+      "enum": ["decision", "preference", "entity", "open_question", "coding_rule", "tool_choice", "workflow"]
+    },
+    "content": { "type": "object" },
+    "source": { "type": "string", "minLength": 1 },
+    "scope": { "type": "string", "enum": ["personal", "team", "organization"] },
+    "status": { "type": "string", "enum": ["pending", "approved", "rejected", "archived", "deleted"] },
+    "provenance": { "$ref": "#/$defs/provenance" },
+    "confidence": { "type": "number", "minimum": 0, "maximum": 1 },
+    "reinforcement_count": { "type": "integer", "minimum": 0 },
+    "pinned": { "type": "boolean" },
+    "session_id": { "type": ["string", "null"] },
+    "created_at": { "type": "string", "format": "date-time" },
+    "updated_at": { "type": "string", "format": "date-time" }
+  },
+  "$defs": {
+    "actor": {
+      "type": "object",
+      "required": ["kind"],
+      "additionalProperties": true,
+      "properties": {
+        "kind": { "type": "string", "enum": ["human", "agent", "system"] },
+        "id": { "type": "string" },
+        "label": { "type": "string" }
+      }
+    },
+    "provenance": {
+      "type": "object",
+      "required": ["actor", "proposed_at"],
+      "additionalProperties": true,
+      "properties": {
+        "actor": { "$ref": "#/$defs/actor" },
+        "proposed_at": { "type": "string", "format": "date-time" },
+        "approved_by": { "$ref": "#/$defs/actor" },
+        "approved_at": { "type": "string", "format": "date-time" }
+      }
+    }
+  },
+  "allOf": [
+    {
+      "$comment": "Governance invariant: an approved record must be approved by a human.",
+      "if": { "properties": { "status": { "const": "approved" } } },
+      "then": {
+        "properties": {
+          "provenance": {
+            "required": ["approved_by", "approved_at"],
+            "properties": { "approved_by": { "properties": { "kind": { "const": "human" } } } }
+          }
+        }
+      }
+    }
+  ]
+}

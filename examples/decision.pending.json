@@ -1,0 +1,21 @@
+{
+  "id": "9d2a1e77-4b0c-4f6a-8a10-c1d2e3f4a5b6",
+  "type": "decision",
+  "content": {
+    "statement": "Default all new projects to the EU data region.",
+    "rationale": "Most current customers are EU-based; simplifies compliance."
+  },
+  "source": "cursor",
+  "scope": "team",
+  "status": "pending",
+  "provenance": {
+    "actor": { "kind": "agent", "label": "infra-agent" },
+    "proposed_at": "2026-01-08T14:12:00Z"
+  },
+  "confidence": 0.74,
+  "reinforcement_count": 0,
+  "pinned": false,
+  "session_id": "run-0711",
+  "created_at": "2026-01-08T14:12:00Z",
+  "updated_at": "2026-01-08T14:12:00Z"
+}

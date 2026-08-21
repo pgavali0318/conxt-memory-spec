@@ -1,0 +1,16 @@
+{
+  "id": "3f7b8c19-2d4e-4a5f-9b8c-0a1b2c3d4e5f",
+  "type": "preference",
+  "content": { "statement": "Use concise, calm, empathetic language in customer replies." },
+  "source": "manual",
+  "scope": "personal",
+  "status": "approved",
+  "provenance": {
+    "actor": { "kind": "human", "label": "Priya G." },
+    "proposed_at": "2026-01-04T10:00:00Z",
+    "approved_by": { "kind": "human", "label": "Priya G." },
+    "approved_at": "2026-01-04T10:00:00Z"
+  },
+  "created_at": "2026-01-04T10:00:00Z",
+  "updated_at": "2026-01-04T10:00:00Z"
+}
